@@ -8,14 +8,15 @@
 # Description: Build OpenWrt using GitHub Actions
 #
 
-name: X86-Luci25-FW4
+name: X86-APK-FW4
 
 on:
   repository_dispatch:
   workflow_dispatch:
-# 定时编译，国际时间👇
+# 定时编译，北京时间👇
   schedule:
-    - cron: '17 16 * * *'
+    - cron: '28 00 * * *'
+      timezone: 'Asia/Shanghai'
   # watch:
   #   types: started
 
@@ -24,7 +25,7 @@ env:
   REPO_URL: https://github.com/coolsnowwolf/lede
   REPO_BRANCH: master
   FEEDS_CONF: feeds.conf.default
-  CONFIG_FILE: config/x86-luci25-fw4.config
+  CONFIG_FILE: config/x86-apk-fw4.config
   DIY_P1_SH: diy-part1.sh
   DIY_P2_SH: diy-part2.sh
   CACHE_TOOLCHAIN: true
@@ -192,7 +193,7 @@ jobs:
         echo "release_date=$release_date" >> "$GITHUB_OUTPUT"
         echo "status=success" >> "$GITHUB_OUTPUT"
         # 🔽 添加发布页说明
-        echo "🎯 固件名称: X86-Luci25-FW4 构建版" > release.txt
+        echo "🎯 固件名称: X86-APK-FW4 构建版" > release.txt
         echo "📅 编译时间: $release_date" >> release.txt
         echo "💻 源仓库: $REPO_URL ($REPO_BRANCH)" >> release.txt
         echo "⚙️ 构建配置: $CONFIG_FILE" >> release.txt
@@ -205,7 +206,7 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
-        name: X86-Luci25-FW4
+        name: X86-APK-FW4
         tag_name: ${{ steps.tag.outputs.release_tag }}
         body_path: release.txt
         files: ${{ env.FIRMWARE }}/*squashfs*
